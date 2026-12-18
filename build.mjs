@@ -260,6 +260,7 @@ mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'src/style.css'), join(OUT, 'style.css'));
 cpSync(join(ROOT, 'src/app.js'), join(OUT, 'app.js'));
 if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recursive: true });
+write('scholar.json', JSON.stringify(scholar ?? {}));   // public copy of the Scholar metrics (read by the iPhone citation widget)
 
 const notes = loadNotes();
 const urls = [];
